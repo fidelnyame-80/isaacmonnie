@@ -626,14 +626,14 @@ const client = {
 .splash-letter{opacity:0;transform-box:fill-box;transform-origin:center}
 .splash-floral path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
 .splash-wordmark{font-family:'Bodoni MT',Didot,'Times New Roman',serif;font-size:clamp(14px,3.9vw,30px);font-weight:400;line-height:1.4;text-align:center;white-space:nowrap;letter-spacing:.025em;margin-top:clamp(12px,3vh,28px);opacity:0;transform:translateY(14px);color:#E6C786;background:linear-gradient(105deg,#C5A059 0%,#E6C786 33%,#FFF4CE 44%,#C5A059 52%,#E6C786 80%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#ikemm-splash.play{animation:splash-out .55s cubic-bezier(.45,0,.25,1) 3.65s both}
-.play .splash-divider{animation:splash-line .85s cubic-bezier(.2,.8,.2,1) both}
-.play .letter-i{animation:splash-i .85s cubic-bezier(.2,.8,.2,1) both}
-.play .letter-e{animation:splash-e .85s cubic-bezier(.2,.8,.2,1) both}
-.play .splash-floral path{animation:splash-draw .65s cubic-bezier(.35,0,.2,1) .75s both}
-.play .splash-art{animation:splash-glow .65s ease-in-out .75s both}
-.play .splash-lockup{animation:splash-move 1s cubic-bezier(.22,.8,.22,1) 2.1s both}
-.play .splash-wordmark{animation:splash-brand .8s cubic-bezier(.22,.8,.22,1) 2.1s both,splash-shimmer .6s ease-in-out 2.5s both}
+#ikemm-splash.play{animation:splash-out .4s cubic-bezier(.45,0,.25,1) 1.8s both}
+.play .splash-divider{animation:splash-line .5s cubic-bezier(.2,.8,.2,1) both}
+.play .letter-i{animation:splash-i .5s cubic-bezier(.2,.8,.2,1) both}
+.play .letter-e{animation:splash-e .5s cubic-bezier(.2,.8,.2,1) both}
+.play .splash-floral path{animation:splash-draw .45s cubic-bezier(.35,0,.2,1) .4s both}
+.play .splash-art{animation:splash-glow .45s ease-in-out .4s both}
+.play .splash-lockup{animation:splash-move .55s cubic-bezier(.22,.8,.22,1) .85s both}
+.play .splash-wordmark{animation:splash-brand .5s cubic-bezier(.22,.8,.22,1) .85s both,splash-shimmer .45s ease-in-out 1.15s both}
 @keyframes splash-line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes splash-i{from{opacity:0;transform:translate(-13px,10px)}to{opacity:1;transform:translate(0,0)}}
 @keyframes splash-e{from{opacity:0;transform:translate(13px,-10px)}to{opacity:1;transform:translate(0,0)}}
@@ -1985,6 +1985,6 @@ $('share').onclick=async()=>{
 try{const q=new QRCode(0,1);q.addData(qrUrl);q.make();const n=q.getModuleCount();let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',`0 0 ${n+8} ${n+8}`);svg.setAttribute('shape-rendering','crispEdges');const p=document.createElementNS(ns,'path');p.setAttribute('d',path);p.setAttribute('fill','#1d1d1f');svg.append(p);$('qr').append(svg);}catch(e){set('qr','QR unavailable');}
 </script>
 <script>
-(()=>{const overlay=document.getElementById('ikemm-splash'),main=document.querySelector('main');let timer=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function finish(){clearTimeout(timer);overlay.hidden=true;overlay.classList.remove('play');document.body.classList.remove('splash-active');main.inert=false;}function play(){clearTimeout(timer);overlay.hidden=false;overlay.classList.remove('play');void overlay.offsetWidth;document.body.classList.add('splash-active');main.inert=true;overlay.classList.add('play');timer=setTimeout(finish,reduced.matches?1500:4350);}overlay.addEventListener('animationend',e=>{if(e.target===overlay&&e.animationName==='splash-out')finish()});play();})();
+(()=>{const overlay=document.getElementById('ikemm-splash'),main=document.querySelector('main');let timer=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function finish(){clearTimeout(timer);overlay.hidden=true;overlay.classList.remove('play');document.body.classList.remove('splash-active');main.inert=false;}function play(){clearTimeout(timer);overlay.hidden=false;overlay.classList.remove('play');void overlay.offsetWidth;document.body.classList.add('splash-active');main.inert=true;overlay.classList.add('play');timer=setTimeout(finish,reduced.matches?650:2350);}overlay.addEventListener('animationend',e=>{if(e.target===overlay&&e.animationName==='splash-out')finish()});play();})();
 </script></body>
 </html>
